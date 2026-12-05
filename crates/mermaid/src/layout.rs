@@ -569,11 +569,16 @@ impl Graph {
     /// Sort by key, keeping each subgraph's members together (recursively).
     fn arrange(&self, items: Vec<(usize, f64)>, depth: usize, scores: &[f64]) -> Vec<usize> {
         let mut groups: Vec<(f64, Option<usize>, Vec<(usize, f64)>)> = vec![];
+        // Subgraph → its index in `groups`, so a wide layer is not searched once per vertex.
+        let mut index: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
         for (v, key) in items {
             match self.vert(v).and_then(|x| x.chain.get(depth)).copied() {
-                Some(s) => match groups.iter_mut().find(|g| g.1 == Some(s)) {
+                Some(s) => match index.get(&s).and_then(|&i| groups.get_mut(i)) {
                     Some(g) => g.2.push((v, key)),
-                    None => groups.push((scores.get(s).copied().unwrap_or(key), Some(s), vec![(v, key)])),
+                    None => {
+                        index.insert(s, groups.len());
+                        groups.push((scores.get(s).copied().unwrap_or(key), Some(s), vec![(v, key)]));
+                    }
                 },
                 None => groups.push((key, None, vec![(v, key)])),
             }

@@ -1,22 +1,12 @@
 //! The Mermaid pane driven like a person would: type in the editor, see problems, apply.
 
 use deckcraft_engine::Session;
-use egui::accesskit::Role;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use serde_json::json;
 
+use crate::test_harness::harness;
 use crate::{Services, SlideApp};
-
-fn harness(app: SlideApp) -> Harness<'static, SlideApp> {
-    Harness::builder().with_size(egui::vec2(1400.0, 900.0)).with_step_dt(1.0 / 60.0).build_ui_state(
-        |ui, app: &mut SlideApp| {
-            app.logic(ui.ctx());
-            app.ui(ui);
-        },
-        app,
-    )
-}
 
 fn source(h: &Harness<'_, SlideApp>) -> String {
     deckcraft_engine::cmd::mermaid::selected(h.state().session.active().unwrap()).unwrap().1
@@ -30,7 +20,7 @@ fn node_names(h: &Harness<'_, SlideApp>) -> Vec<String> {
 
 /// Click into the editor, go to the end and type.
 fn type_at_end(h: &mut Harness<'_, SlideApp>, text: &str) {
-    let editor = h.query_all_by_role(Role::MultilineTextInput).next().map(|n| n.rect()).unwrap();
+    let editor = h.query_all_by_label("Flowchart text").next().map(|n| n.rect()).unwrap();
     for pressed in [true, false] {
         h.event(egui::Event::PointerButton { pos: editor.center(), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() });
     }
@@ -44,9 +34,8 @@ fn pane_edits_apply_and_problems_block_apply() {
     let mut s = Session::with_new();
     s.execute("slide.new", &json!({"layout": "blank"})).unwrap();
     s.execute("insert.mermaid", &json!({"source": "flowchart TD\nA --> B"})).unwrap();
-    let mut app = SlideApp::new(s, Services::default());
-    app.ui.pane = Some("mermaid".into());
-    let mut h = harness(app);
+    let mut h = harness(s, Services::default());
+    h.state_mut().ui.pane = Some("mermaid".into());
     h.run_steps(3);
     assert!(h.query_by_label("Up to date").is_some());
     assert!(h.query_all_by_label("Mermaid").count() >= 2, "the pane's title and the contextual Mermaid tab");
@@ -61,13 +50,14 @@ fn pane_edits_apply_and_problems_block_apply() {
     assert_eq!(source(&h), "flowchart TD\nA --> B\nB --> C{Done?}");
     assert_eq!(node_names(&h).len(), 3);
 
-    // A broken line is reported and Ctrl+Enter does not apply it.
+    // A broken line is reported and cannot be applied.
     type_at_end(&mut h, "\nC D");
     h.run_steps(3);
     assert!(h.query_by_label_contains("line 4").is_some(), "the problem is shown with its line");
-    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Enter);
+    h.get_by_label("Apply").click();
     h.run_steps(3);
     assert_eq!(node_names(&h).len(), 3);
+    assert_eq!(source(&h), "flowchart TD\nA --> B\nB --> C{Done?}");
 
     // Revert brings back the diagram's text; undo of the applied edit reaches the editor.
     h.get_by_label("Revert").click();
@@ -83,9 +73,8 @@ fn pane_edits_apply_and_problems_block_apply() {
 fn insert_ribbon_button_inserts_and_opens_the_pane() {
     let mut s = Session::with_new();
     s.execute("slide.new", &json!({"layout": "blank"})).unwrap();
-    let mut app = SlideApp::new(s, Services::default());
-    app.ui.tab = "Insert".into();
-    let mut h = harness(app);
+    let mut h = harness(s, Services::default());
+    h.state_mut().ui.tab = "Insert".into();
     h.run_steps(3);
     h.get_by_label("Mermaid").click();
     h.run_steps(4);
