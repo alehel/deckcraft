@@ -361,6 +361,17 @@ pub struct Shape {
     /// On a SmartArt group: the diagram's text outline, from which its shapes are regenerated.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diagram: Option<Diagram>,
+    /// On a Mermaid diagram group: its source, from which its shapes are regenerated.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mermaid: Option<MermaidSource>,
+}
+
+/// A Mermaid diagram's text. Its group's children are generated from it, so an edit to the text
+/// redraws the diagram in place.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct MermaidSource {
+    pub source: String,
 }
 
 /// A SmartArt diagram's data: its layout and its outline of nodes (the Text Pane).
@@ -436,6 +447,7 @@ impl Default for Shape {
             tags: vec![],
             raw_ext: None,
             diagram: None,
+            mermaid: None,
         }
     }
 }

@@ -1,0 +1,11 @@
+[package]
+name = "deckcraft-mermaid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DeckCraft Mermaid diagrams: a flowchart parser and a layered (Sugiyama) layout, with no rendering"
+
+[lints]
+workspace = true
+
+[dependencies]

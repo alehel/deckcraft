@@ -293,7 +293,7 @@ fn refit_list(old: Option<&Vec<Shape>>, list: &mut [Shape], depth: usize) {
                 },
             )
         });
-        let smart = sh.diagram.is_some();
+        let smart = sh.diagram.is_some() || sh.mermaid.is_some();
         let ShapeKind::Group { children, child } = &mut sh.kind else { continue };
         refit_list(old_children, children, depth + 1);
         if smart {

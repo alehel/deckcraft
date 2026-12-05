@@ -127,6 +127,7 @@ icons! {
     Icons => "icons",
     Models3d => "models-3d",
     SmartArt => "smart-art",
+    Flowchart => "flowchart",
     Chart => "chart",
     Zoom => "zoom",
     Link => "link",

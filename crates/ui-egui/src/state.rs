@@ -62,7 +62,7 @@ pub struct UiState {
     #[serde(skip)]
     pub thumbs_scroll: f32,
     /// Open task pane: `format`, `animation`, `selection`, `comments`, `designer`, `background`,
-    /// `smartart` (Text Pane).
+    /// `smartart` (Text Pane), `mermaid` (a Mermaid diagram's text).
     pub pane: Option<String>,
     pub pane_width: f32,
     pub ruler: bool,
@@ -88,6 +88,12 @@ pub struct UiState {
     pub smartart_focus: Option<usize>,
     /// The Text Pane's line drafts, for the SmartArt group they were read from.
     pub smartart_drafts: (u32, Vec<String>),
+    /// The Mermaid pane's draft: (diagram id, text being edited, the diagram's text it started from).
+    #[serde(skip)]
+    pub mermaid_draft: (u32, String, String),
+    /// The last draft the Mermaid pane checked, and its problem if any.
+    #[serde(skip)]
+    pub mermaid_check: (String, Option<String>),
     pub grayscale: bool,
     /// Comment the Review Previous/Next buttons last landed on: `(slide, index)`.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -124,6 +130,8 @@ impl Default for UiState {
             smartart_row: 0,
             smartart_focus: None,
             smartart_drafts: (0, vec![]),
+            mermaid_draft: (0, String::new(), String::new()),
+            mermaid_check: (String::new(), None),
             grayscale: false,
             comment_focus: None,
             qat: qat::defaults(),

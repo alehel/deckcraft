@@ -16,6 +16,7 @@ mod comments;
 mod designer;
 mod effect_presets;
 mod format_shape;
+mod mermaid;
 mod smartart;
 mod thesaurus;
 
@@ -27,6 +28,7 @@ use format_shape::format_shape;
 pub(crate) use format_shape::text_transparency_slider;
 #[cfg(test)]
 use format_shape::{fill_transparency_to_apply, solid_fill_transparency_percent};
+use mermaid::mermaid;
 use smartart::smartart;
 use thesaurus::thesaurus;
 
@@ -48,6 +50,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
                 "comments" => "Comments",
                 "designer" => "Design Ideas",
                 "smartart" => "Text Pane",
+                "mermaid" => "Mermaid",
                 "thesaurus" => "Thesaurus",
                 "revisions" => "Revisions",
                 _ => "Pane",
@@ -74,6 +77,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
                 "comments" => comments(app, ui),
                 "designer" => designer(app, ui),
                 "smartart" => smartart(app, ui),
+                "mermaid" => mermaid(app, ui),
                 "thesaurus" => thesaurus(app, ui),
                 "revisions" => revisions(app, ui),
                 _ => {}
@@ -113,6 +117,8 @@ fn color_button(
 
 pub mod animtimeline;
 pub mod fillui;
+#[cfg(test)]
+mod mermaid_tests;
 pub mod notes;
 pub mod selpane;
 #[cfg(test)]

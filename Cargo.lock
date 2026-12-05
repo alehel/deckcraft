@@ -1057,6 +1057,7 @@ dependencies = [
  "deckcraft-format",
  "deckcraft-geom",
  "deckcraft-media",
+ "deckcraft-mermaid",
  "deckcraft-model",
  "deckcraft-pdf",
  "deckcraft-pptx",
@@ -1162,6 +1163,10 @@ dependencies = [
  "symphonia",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "deckcraft-mermaid"
+version = "0.15.0"
 
 [[package]]
 name = "deckcraft-metafile"

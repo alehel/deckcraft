@@ -21,6 +21,7 @@ mod galleries;
 mod home;
 mod insert;
 mod masters;
+mod mermaid;
 mod picture_format;
 mod playback;
 mod review;
@@ -47,6 +48,7 @@ use home::home;
 use insert::insert;
 pub use insert::table_grid_picker;
 use masters::{handout_master, notes_master, slide_master};
+use mermaid::mermaid_tab;
 use picture_format::picture_format;
 use playback::playback;
 use review::review;
@@ -107,6 +109,9 @@ fn contextual(app: &SlideApp) -> Vec<&'static str> {
     }
     if deckcraft_engine::cmd::smartart::selected(st).is_some() {
         v.push("SmartArt Design");
+    }
+    if deckcraft_engine::cmd::mermaid::selected(st).is_some() {
+        v.push("Mermaid");
     }
     if shapes.iter().any(|s| matches!(s.kind, ShapeKind::Chart(_))) {
         v.push("Chart Design");
@@ -228,6 +233,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
                         "Layout" => table_layout(app, ui),
                         "Chart Design" => chart_design(app, ui),
                         "SmartArt Design" => smartart_design(app, ui),
+                        "Mermaid" => mermaid_tab(app, ui),
                         "Playback" => playback(app, ui),
                         "Slide Master" => slide_master(app, ui),
                         "Handout Master" => handout_master(app, ui),

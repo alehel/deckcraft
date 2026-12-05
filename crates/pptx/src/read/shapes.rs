@@ -167,6 +167,11 @@ fn base(imp: &mut Imp, part: &Part, ctx: &mut IdCtx, nv: Option<&El>) -> Shape {
                         });
                     }
                     s.tags = super::tags(imp, part, e);
+                    // A DeckCraft Mermaid diagram keeps its source in a tag on its group.
+                    if let Some(k) = s.tags.iter().position(|(n, _)| n == crate::MERMAID_TAG) {
+                        let (_, source) = s.tags.remove(k);
+                        s.mermaid = Some(deckcraft_model::MermaidSource { source });
+                    }
                 }
                 _ => {}
             }

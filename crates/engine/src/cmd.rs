@@ -15,6 +15,7 @@ pub mod insert;
 pub mod inspect;
 pub mod media;
 pub mod merge;
+pub mod mermaid;
 pub mod picture_style;
 pub mod points;
 pub mod recolor;
@@ -168,6 +169,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
         v.extend(reuse::specs());
         v.extend(insert::specs());
         v.extend(smartart::specs());
+        v.extend(mermaid::specs());
         v.extend(shape::specs());
         v.extend(background::specs());
         v.extend(picture_style::specs());

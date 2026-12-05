@@ -15,6 +15,8 @@ mod opc;
 mod png;
 pub(crate) mod read;
 pub use read::MAX_TAG_BYTES;
+/// The tag (`p:custDataLst`) on a Mermaid diagram's group that carries its source.
+pub const MERMAID_TAG: &str = "DECKCRAFT_MERMAID";
 mod tables;
 mod write;
 mod xml;

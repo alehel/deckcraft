@@ -50,6 +50,8 @@ pub const TABLE: &[(&str, Class)] = &[
     // WMF/EMF reader (ported from WordCraft).
     ("metafile", Class::Layer(0)),
     ("model", Class::Layer(1)),
+    // Mermaid parser and layout: no dependencies.
+    ("mermaid", Class::Layer(0)),
     ("fonts", Class::Layer(1)),
     ("text", Class::Layer(2)),
     ("anim", Class::Layer(2)),

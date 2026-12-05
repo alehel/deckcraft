@@ -157,7 +157,16 @@ fn cnvpr(w: &mut W, x: &mut Exp, o: &mut Out, id: u32, s: &Shape) {
 }
 
 fn nv_pr(w: &mut W, x: &mut Exp, o: &mut Out, s: &Shape) {
-    if s.ph.is_none() && s.tags.is_empty() {
+    // A Mermaid diagram's source travels as a tag on its group, so DeckCraft can edit it again.
+    let tags: std::borrow::Cow<'_, [(String, String)]> = match &s.mermaid {
+        Some(m) if matches!(s.kind, ShapeKind::Group { .. }) => {
+            let mut v = s.tags.clone();
+            v.push((crate::MERMAID_TAG.to_string(), m.source.clone()));
+            v.into()
+        }
+        _ => s.tags.as_slice().into(),
+    };
+    if s.ph.is_none() && tags.is_empty() {
         w.empty0("p:nvPr");
         return;
     }
@@ -178,7 +187,7 @@ fn nv_pr(w: &mut W, x: &mut Exp, o: &mut Out, s: &Shape) {
                 .t("hasCustomPrompt", ph.has_custom_prompt),
         );
     }
-    super::cust_data(w, x, o, &s.tags);
+    super::cust_data(w, x, o, &tags);
     w.close("p:nvPr");
 }
 
